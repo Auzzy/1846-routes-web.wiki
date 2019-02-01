@@ -1,55 +1,94 @@
 ## January 29, 2019
-Fixed issues with tile placement not working after the previous update.
+### Fixed issues with tile placement not working after the previous update.
+After getting everything working, I refactored some code. And then deployed without testing that refactor. ><
+
+I'd forgotten to add a new row to the board representation when needed, so new tiles couldn't be placed. Additionally, I forgot to actual store the map ever, so none of the changes were being saved.
 
 ## January 28, 2019
-Removed tile table tab in favor of an import/export modal on the map. Made map keyboard friendly.
+### Replaced tiles table with import/export modal on the map. Made map keyboard friendly.
+This redesign was in my head after the success of the railroads table redesign. But it became a priority with the issues deploying local storage and the clear map button.
+
+Initially, I was only going to overhaul the table, just like the railroads tab. But it quickly became clear the only difference would be how the user selected the cell. So rather than duplicate the work and/or interface, I decided to just add an import/export modal to the map, just like the railroads tab. It works the same way, too, just with different columns.
+
+The map is now backed by an array in memory, since the previous board state tracker was the tile table.
+
+I also wanted to ensure those who wanted/needed to interact with the app using the keyboard could still enter tiles. So I introduced keyboard controls to the map. You can cycle through all the tiles using Tab and Shift+Tab. Or you can move around the map using the WASD keys (W is up, A is left, S is down, D is right). The tile currently in focus is highlighted, and hitting enter will bring up the tile selection modal. This modal was also updated to support keyboard interaction through the Tab button, and Ctrl+Enter to save or Escape to cancel.
 
 ## January 20, 2019
-Allow calculation as long as at least one railroad is ready. Fixed bug to allow all of a railroad's trains and stations to be removed.
+### Loosen calculation restrictions. Fixed bug with removing trains and stations.
+You should be able to add a railroad without specifying its stations or trains. Those are only required once the railroad is to run routes. As such, it shouldn't block other railroads from being calculated. And now it doesn't!
+
+There was also an issue where if no trains or stations were selected in the modal, then saving wouldn't do anything. That includes removing previous trains and stations. Which was clearly wrong.
 
 ## January 20, 2019
-Deployed routes-1846 0.11. Outlawed east to east routes.
+### Deployed routes-1846 0.11.
+I'd missed explicitly outlawing east to east routes. I think that, like private companies, I'd intended to implement this rule before publishing, and forgot.
 
 ## January 20, 2019
-After fixing the previous problems, reapplied the local storage and clear button changes. The issue seems to have come from interacting with the Handsontable via its API (as opposed to the underlying array), especially the loadData method.
+### Reapplied the local game storage and clear map buttons.
+Interacting with the array backing the table worked perfectly.
 
 ## January 19, 2019
-Reverted the previous change due to inconsistent behavior. Tiels wouldn't always be placed or saved, and the tile table was getting in a weird/invalid state.
+### Reverted the previous change due to inconsistent behavior.
+Ugh. When applying the previous change, I'd wanted to interact with the Handsontable properly. That is, through its API. It seemed like a good way to sync up the map and table. But due to the event-driven nature of Handsontable, as well as some calls that don't work as advertised, it just caused problems instead.
+
+I couldn't confirm what the issue was, but it seemed to stem from my used of the loadData() call. Whatever it was, I decided the best path forward was to nuke it and start the changes from scratch.
 
 ## January 17, 2019
-Automatically store the board state, railroads, and private companies locally in the browser. Added a clear map button.
+### Automatically store the game state. Added a clear map button.
+I always wanted to allow users to save their game state. It's a good defense against issues that force a refresh, and just in general a useful safeguard. Using the browser's local storage was a super simple way to do that, and turned out to be easier than anticipated.
+
+Correspondingly, if I'm going to save the board state, there needs to be a way to quickly clear the map for the next game.
 
 ## January 13, 2019
-Redesigned the railroads tab. Removed Handsontable in favor of a custom solution. Condensed the train columns into one which handles duplicates and train limits; pops train and station selection into a modal; adds import/export modal using CSV-like syntax; and implemented full keyboard support.
+### Redesigned the railroads tab.
+The Handsontable on the railroads tab had been giving me a _lot_ of problems. Pasting, having to split up the trains, a bunch of problems with the stations dropdown, and more. It was a pain.
+
+I replaced it with a table augmented with JavaScript. It maintains all the same features as the Handsontable, but is more reliable, is completely keyboard friendly (navigate using Tab), and includes a CSV-like import/export modal.
 
 ## January 13, 2019
-Deployed routes-1846 0.10.1. Tweaked the Chicago exit station validation to eliminate confusion when there is a tile at D8, and a station on the Chicago D8 space, but no connection between them.
+### Deployed routes-1846 0.10.1.
+I had been trying to catch a Chicago corner case using too simple a method. If a path includes Chicago, Chicago Connections, and another tile, the tile after Chicago must be reachable. Pretty straightforward. But because I was trying to do this by only looking at 2 tiles (since that's enough for other cities), it didn't work. So if you had a station on the D8 Chicago space, and there was a path through C7 down to D8, but no path from Chicago to D8, it would treat it as a valid path.
+
+The solution was to look at the 3 tiles starting with Chicago Connections all at once.
 
 ## January 12, 2019
-Deployed routes-1846 0.10. Corrects passability calculation on Chicago. Established route filtering as a separate step, run post route generation. Ensures routes: contain 2+ cities; contains 1+ of your stations; use a legal Chicago station (wither yours or unclaimed).
+### Deployed routes-1846 0.10.
+From a user perspective, this fixed 2 Chicago route issues. One arose from failing to override a method for Chicago which helped determine when a route was allowed to pass through a city. The other was introduced in an earlier attempt to fix this same issue.
+
+These Chicago issues lead me to add a route filter to the end of route finding. All discovered routes are run through a single function, whose whole goal is to look for illegal routes which are easiest to detect on whole routes. This is in contrast to previously, when they were scattered across different parts of the algorithm, which lead to them not always being executed.
 
 ## December 29, 2018
-Deploy routes-1846 0.8 (there is no v0.7). After route generation, drops any route which doesn't contain at least one station.
+### Deploy routes-1846 0.8.
+If Chicago is the only station on a railroad's route, you must check that the route uses the proper path to/through Chicago. I think I used to catch this elsewhere, but it slipped through after some refactor. In any case, this version explicitly makes that check.
+
+But why isn't this 0.7? I had initially thought I solved a bug, so I created 0.7. Then, when testing it in the web app, I found I was wrong, so I deleted it. But once you submit a release under a certain number, PyPI refuses to post another bundle at the same version. Hence jumping to 0.8.
 
 ## December 26, 2018
-Improve tile selection modal: place tile on clicking orientation; make orientation list follow modal viewport; reset scroll when the modal is closed.
+### Improve tile selection modal
+I'd been intending to make these little improvements for a while. None of them were crucial, but all of them improved the user experience. They reducing the number of clicks required, as well as the amount of scrolling.
 
 ## December 26, 2018
-Add "Report Issue" button to the tile selection modal, the calculate modal, and the overall app.
+### Add "Report Issue" button
+I figure it's a lot easier to report problems when you just need to click a button in the same place you experienced the issue. Additionally, using that button automatically sends me the game state: the board, railroads, private companies, and some other info based on context (like calculate modal content). Providing your email isn't necessary, but allows me to directly contact you about the issue, either to collect more info, or let you know when it's fixed.
 
 ## December 16, 2018
-Disallow placing tiles which run into the side of terminal cities or built-in phase 4 tiles.
+### Disallow placing tiles which run into the side of terminal cities or built-in phase 4 tiles. Deployed routes-1846 0.6.
+I actually didn't know this rule. Someone pointed out the terminal city portion, so I looked it up, and also saw the built-in phase 4 tile part. Oops!
 
-Deployed routes-1846 0.6. Adds the above check to board verification.
+The fix in routes-1846 added the check for these invalid placements to its board validation.
 
 ## December 16, 2018
-Deploy routes-1846 0.5. Fix bug which prevented the built-in track tiles (A15 and C7) from being part of paths.
+### Deploy routes-1846 0.5.
+There are only 2 built-in track spaces on the board (A15 and C7), making them easy to overlook. The code behind them had not been updated from an earlier version, so the method of determining the paths in an out of them was wrong.
 
 ## December 9, 2018
-Improve reliability and accuracy of the tiles displayed on the map by painting them when the tab is loaded.
+### Improve reliability and accuracy of the tiles displayed on the map by painting them when the tab is loaded.
+Sometimes, the map was missing tiles that were present in the table. Rather than drawing the map when the tile was added to the table, which was subject to a race condition, switched to drawing the whole map when the tab was shown. That way, it always reflected the contents of the table.
 
 ## December 8, 2018
-Deployed routes-1846 0.4.3. Fixed issue with route finding from Chicago when it has yet to be upgraded.
+### Deployed routes-1846 0.4.3.
+Implemented the method determining which Chicago station the user owned, which was present on the upgraded version, but not the built-in one.
 
 ## December 7, 2018
 ### Improved error surfacing. Hooked up debug level logging and related controls. Deployed routes-1846 0.4.2.
