@@ -4,8 +4,52 @@ I'll maintain 2 lists. One will just be the top line summary, for those who only
 
 Changes are by date released, from newest to oldest, and ending at the initial (public) release of the site.
 
+## January 29, 2019
+Fixed issues with tile placement not working after the previous update.
+
 ## January 28, 2019
-Removed tile table tab. Added map import/export. Made map keyboard friendly.
+Removed tile table tab in favor of an import/export modal on the map. Made map keyboard friendly.
+
+## January 20, 2019
+Allow calculation as long as at least one railroad is ready. Fixed bug to allow all of a railroad's trains and stations to be removed.
+
+## January 20, 2019
+Deployed routes-1846 0.11. Outlawed east to east routes.
+
+## January 20, 2019
+After fixing the previous problems, reapplied the local storage and clear button changes. The issue seems to have come from interacting with the Handsontable via its API (as opposed to the underlying array), especially the loadData method.
+
+## January 19, 2019
+Reverted the previous change due to inconsistent behavior. Tiels wouldn't always be placed or saved, and the tile table was getting in a weird/invalid state.
+
+## January 17, 2019
+Automatically store the board state, railroads, and private companies locally in the browser. Added a clear map button.
+
+## January 13, 2019
+Redesigned the railroads tab. Removed Handsontable in favor of a custom solution. Condensed the train columns into one which handles duplicates and train limits; pops train and station selection into a modal; adds import/export modal using CSV-like syntax; and implemented full keyboard support.
+
+## January 13, 2019
+Deployed routes-1846 0.10.1. Tweaked the Chicago exit station validation to eliminate confusion when there is a tile at D8, and a station on the Chicago D8 space, but no connection between them.
+
+## January 12, 2019
+Deployed routes-1846 0.10. Corrects passability calculation on Chicago. Established route filtering as a separate step, run post route generation. Ensures routes: contain 2+ cities; contains 1+ of your stations; use a legal Chicago station (wither yours or unclaimed).
+
+## December 29, 2018
+Deploy routes-1846 0.8 (there is no v0.7). After route generation, drops any route which doesn't contain at least one station.
+
+## December 26, 2018
+Improve tile selection modal: place tile on clicking orientation; make orientation list follow modal viewport; reset scroll when the modal is closed.
+
+## December 26, 2018
+Add "Report Issue" button to the tile selection modal, the calculate modal, and the overall app.
+
+## December 16, 2018
+Disallow placing tiles which run into the side of terminal cities or built-in phase 4 tiles.
+
+Deployed routes-1846 0.6. Adds the above check to board verification.
+
+## December 16, 2018
+Deploy routes-1846 0.5. Fix bug which prevented the built-in track tiles (A15 and C7) from being part of paths.
 
 ## December 9, 2018
 Improve reliability and accuracy of the tiles displayed on the map by painting them when the tab is loaded.
