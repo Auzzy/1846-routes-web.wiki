@@ -1,3 +1,9 @@
+## February 2, 2019
+### Prevent deletion of private company names. At page load, always restore private company names.
+It would seem I forgot to prevent deletion of the private company names. I'd thought it was enough to set the editor to false. But that didn't handle the delete key. And saving the entire table in local storage compounds the problem, since they weren't automatically restored.
+
+Now, any changes to the name column will be ignored, no matter what causes them. Additionally, upon page load, the private company names are written to those cells. This handles anyone who deleted them before now, and if another way is found in the future (before I can redesign the table).
+
 ## January 29, 2019
 ### Fixed issues with tile placement not working after the previous update.
 After getting everything working, I refactored some code. And then deployed without testing that refactor. ><
