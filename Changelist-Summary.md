@@ -1,3 +1,6 @@
+## February 2, 2019
+Prevent deletion of private company names. At page load, always restore private company names.
+
 ## January 29, 2019
 Fixed issues with tile placement not working after the previous update.
 
