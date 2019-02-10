@@ -1,3 +1,12 @@
+## February 9, 2019
+Ignore private companies in phase 4, except for Mail Contract.
+
+## February 9, 2019
+Redesigned the private companies table to align its style with the railroads table.
+
+## February 9, 2019
+Added an About tab.
+
 ## February 2, 2019
 Prevent deletion of private company names. At page load, always restore private company names.
 
