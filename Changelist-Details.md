@@ -1,3 +1,17 @@
+## February 9, 2019
+### Ignore private companies in phase 4, except for Mail Contract.
+During phase 4, all private company tokens are removed. As such, the app should ignore them if they're present, so the user doesn't have to remove them manually.
+
+## February 9, 2019
+### Redesigned the private companies table to align its style with the railroads table.
+Followed the same process I did for the railroads table, although in some ways it's more like the map's back-end. It has some more conditional aspects like the map (can't select a token coordinate until you select an owner), but uses a number of patterns from the railroads table.
+
+The import/export modal likely won't see much use, but as it shares the same logic as loading from local storage, it was a cheap add.
+
+## February 9, 2019
+### Added an About tab.
+Contains some info about the app, as well as its features, how to use the keyboard, and how to contact me.
+
 ## February 2, 2019
 ### Prevent deletion of private company names. At page load, always restore private company names.
 It would seem I forgot to prevent deletion of the private company names. I'd thought it was enough to set the editor to false. But that didn't handle the delete key. And saving the entire table in local storage compounds the problem, since they weren't automatically restored.
