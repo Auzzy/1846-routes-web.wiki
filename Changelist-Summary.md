@@ -1,3 +1,9 @@
+## February 14, 2019
+Display stations on the map
+
+## February 11, 2019
+Automatically place a station on each railroad's home city.
+
 ## February 9, 2019
 Ignore private companies in phase 4, except for Mail Contract.
 
