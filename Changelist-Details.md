@@ -1,3 +1,19 @@
+## February 14, 2019
+### Display stations on the map
+Eventually, I'd love for all interactions to be done through the map (or at least, the map page). This is a step in that direction, as it represents the first time I propagate info from the railroads page to the map page.
+
+Note that although stations won't overlap normally, if you add more stations than a tile can hold, they will; I've made a conscious decision to not prevent that in the app. This avoids restricting the order in which you build the map, which can be useful for restoring a game, or just messing around with the app. Once you go to calculate, however, if you have a space with more stations than it can hold, you will get an error message.
+
+I also decided to modify the map to remove all icons on it. This is to avoid confusion between placed tokens and an unfounded railroad's home city. Removing the reserved spaces was just for uniformity.
+
+You'll note I currently don't display the meat packing or seaport tokens. Those will come later, at the same time as the Independent Railroads (once I add them...).
+
+## February 11, 2019
+### Automatically place a station on each railroad's home city.
+This is another measure meant to make your life easier by not forcing you to think about rules. Or not some much a rule as much as...just a thing that's true? You know what I mean. Since it just happens when a railroad is founded, my app should do the same. In that vein, the app prevents you from removing it in any way, and will put it back if you do (e.g. through the import modal). And even if you succeed somehow, the underlying library code knows the railroad's home cities, and will add it back in.
+
+This change was required before displaying stations because I didn't want there to be any confusion between the home city icons and the placed stations.
+
 ## February 9, 2019
 ### Ignore private companies in phase 4, except for Mail Contract.
 During phase 4, all private company tokens are removed. As such, the app should ignore them if they're present, so the user doesn't have to remove them manually.
