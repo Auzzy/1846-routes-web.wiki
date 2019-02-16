@@ -1,3 +1,9 @@
+## February 15, 2019
+### Fix validation typo which was leading to sub-optimal route selection
+While working on a new feature, I noticed one of my test routes wasn't giving consistent results. More than half the time it was right, but occasionally it was wrong. And while it was usually by $10 or $20, it was sometimes more.
+
+Some hunting through debug logs showed the best route was sometimes being filtered out, due to a typo. In the validation loop (which solved a lot of my Chicago problems), each route is subjected to some tests. If it fails one, the loop continues to the next route; if it passes them all, it's added to a list to be returned as vetted. In one instance, I was breaking instead of continuing; a holdover from an earlier version of the code. This was terminating the validation loop early, leading to some routes being left out of the vetted list. Since the data structure in question was a set, the iteration order is based on Python's hashing and iteration implementations, hence it not being deterministic which routes were omitted (from a user perspective).
+
 ## February 14, 2019
 ### Display stations on the map
 Eventually, I'd love for all interactions to be done through the map (or at least, the map page). This is a step in that direction, as it represents the first time I propagate info from the railroads page to the map page.
