@@ -1,3 +1,6 @@
+## February 15, 2019
+Fix validation typo which was leading to sub-optimal route selection
+
 ## February 14, 2019
 Display stations on the map
 
