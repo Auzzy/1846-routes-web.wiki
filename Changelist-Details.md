@@ -1,3 +1,15 @@
+## February 18, 2019
+### Remove phantom tiles which caused incorrect routes.
+This was a twisty one.
+
+There was a bug updating tiles which could cause them to appear twice in the table underlying the map. Since the table is drawn sequentially, and the duplicate entries were appended to the table, the map would always look correct. And the library used for route calculation has the ability to handle these duplicates seamlessly, as long as they represent legal upgrades. Additionally, this didn't always happen - only when the tile was first in the table. So a bunch of things hid the problem.
+
+The cause was making use of false-y JavaScript values, and forgetting that 0 is false-y. When looking for the tile to overwrite, the code returns the row number to edit. But if it was 0, it went down the same branch as null, and added a new row. That has now been corrected.
+
+## February 18, 2019
+### Correct Report Issue button.
+There was a typo in a function name for gathering information from the redesigned private company table, which caused report submission to fail.
+
 ## February 15, 2019
 ### Fix validation typo which was leading to sub-optimal route selection
 While working on a new feature, I noticed one of my test routes wasn't giving consistent results. More than half the time it was right, but occasionally it was wrong. And while it was usually by $10 or $20, it was sometimes more.
