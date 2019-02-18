@@ -1,3 +1,9 @@
+## February 18, 2019
+Remove phantom tiles which caused incorrect routes.
+
+## February 18, 2019
+Correct Report Issue button.
+
 ## February 15, 2019
 Fix validation typo which was leading to sub-optimal route selection
 
