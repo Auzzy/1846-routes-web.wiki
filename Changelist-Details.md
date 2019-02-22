@@ -1,4 +1,10 @@
 ## February 21, 2019
+### Fixed 2 minor route bugs
+These are rare and not the most consequential, as you're unlikely to need the app at this point in the game.
+
+One fix displays a user-friendly message when the railroad has no legal routes. Previously, it was an incomprehensible error message. The other fix allows a railroad to run the route C5 to D6 (Chicago Connections to Chicago). It's unlikely to be your best route, as you'd need to be into phase 2 by that point, but it's definitely possible.
+
+## February 21, 2019
 ### Support independent railroads
 Somehow, it took me this long to realize I needed to support the independent railroads. Okay, it was really almost 2 weeks ago, but still.
 
