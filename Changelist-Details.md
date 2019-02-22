@@ -1,3 +1,9 @@
+## February 21, 2019
+### Support independent railroads
+Somehow, it took me this long to realize I needed to support the independent railroads. Okay, it was really almost 2 weeks ago, but still.
+
+In any case, they're in now. When no owner is selected, they're placed on the map, and treated like regular stations. If an owner is chosen, that railroad is given a station at the appropriate coordinate, and the independent railroad token is removed. If it's phase 3 or 4 and no owner has been indicated, the token is also removed, as per the rules.
+
 ## February 18, 2019
 ### Remove phantom tiles which caused incorrect routes.
 This was a twisty one.
