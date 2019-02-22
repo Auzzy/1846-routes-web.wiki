@@ -1,4 +1,7 @@
 ## February 21, 2019
+Fixed 2 minor route bugs: C5 -> D5 and railroads with no routes.
+
+## February 21, 2019
 Support independent railroads (Michigan Southern and Big 4).
 
 ## February 18, 2019
