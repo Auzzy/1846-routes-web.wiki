@@ -1,3 +1,6 @@
+## February 21, 2019
+Support independent railroads (Michigan Southern and Big 4).
+
 ## February 18, 2019
 Remove phantom tiles which caused incorrect routes.
 
