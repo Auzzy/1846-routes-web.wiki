@@ -1,3 +1,15 @@
+## April 28, 2019
+### Display city names
+I've been intending to do this since the beginning. Everywhere I used to only display coordinates, now I display both. This includes the tile selection modal, the railroads and private companies tables, the stations modal, and the private company dropdowns. I tweaked some of the spacing, too, in the hopes of it not feeling too busy.
+
+## April 27, 2019
+### Visited cities and their values
+This was requested, and also just makes sense.
+
+One of the unfortunate parts of this app is the lack of visualization of your routes. This becomes especially problematic later in the game, when you're looking for the most beneficial tile upgrade. The ultimate solution will be to draw the route on the map (eventually). But also useful is calling out which cities from the route were actually visited, and their value for this run. This lets you make decisions based on which cities pop up most.
+
+I figure not everyone wants this, and it does make the modal larger, so you also have the option to turn it off. And that setting is sticky, so you don't have to toggle it every time.
+
 ## February 21, 2019
 ### Fixed 2 minor route bugs
 These are rare and not the most consequential, as you're unlikely to need the app at this point in the game.
