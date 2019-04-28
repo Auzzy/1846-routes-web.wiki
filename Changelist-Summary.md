@@ -1,3 +1,9 @@
+## April 28, 2019
+Display city names along with coordinate everywhere I used to only display coordinate.
+
+## April 27, 2019
+Added visited cities and their values to the calculated route modal
+
 ## February 21, 2019
 Fixed 2 minor route bugs: C5 -> D5 and railroads with no routes.
 
