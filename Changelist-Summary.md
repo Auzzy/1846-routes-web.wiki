@@ -1,3 +1,9 @@
+## May 22, 2019
+When opening the tile selector modal, if the space contains a tile, highlight it and its orientation.
+
+## May 21, 2019
+Constrain tile selector modal content area.
+
 ## April 28, 2019
 Display city names along with coordinate everywhere I used to only display coordinate.
 
