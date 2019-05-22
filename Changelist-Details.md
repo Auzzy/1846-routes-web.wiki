@@ -1,3 +1,15 @@
+## May 22, 2019
+### In the tile selection modal, display selected tile
+If you select a space with a tile, it makes sense for the tile selection modal to select that tile for you. This is especially useful if you placed the right tile in the wrong orientation. I also had the modal scroll when opened such that the pre-selected tiles start on screen.
+
+## May 21, 2019
+### Constrain tile selector modal content area.
+Previously, the entire modal fit on the screen, and the content was scrollable. But some change caused the modal to be as long as the content. This meant the cancel and report issue boxes were off screen, and it caused the code which keeps the orientation selections on screen to break.
+
+I'm not certain what caused this bug. Even if I roll back many commits, it still happens. This leads me to believe there's been either change to Bootstrap (I link their libraries via their CDN), or a change in how the major browsers (i.e. Chrome and Firefox) interpret height by percentage.
+
+The solution ended up being simple: setting the height of the entire modal, instead of the height of the content section.
+
 ## April 28, 2019
 ### Display city names
 I've been intending to do this since the beginning. Everywhere I used to only display coordinates, now I display both. This includes the tile selection modal, the railroads and private companies tables, the stations modal, and the private company dropdowns. I tweaked some of the spacing, too, in the hopes of it not feeling too busy.
