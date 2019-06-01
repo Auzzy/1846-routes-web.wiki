@@ -1,3 +1,12 @@
+## June 1, 2019
+Display independent railroads in the tile modal. Hide the delete button in the tile modal for stations which replace independent railroads.
+
+## June 1, 2019
+Improve connection between the private company table and railroads table.
+
+## May 27, 2019
+Display stations in the tile selection modal (as its own tab) when a city tile is selected.
+
 ## May 22, 2019
 When opening the tile selector modal, if the space contains a tile, highlight it and its orientation.
 
