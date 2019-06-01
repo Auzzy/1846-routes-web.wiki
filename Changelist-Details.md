@@ -1,3 +1,23 @@
+## June 1, 2019
+### Display independent railroads in the tile modal. Hide the delete button for stations replacing independent railroads.
+A couple UX improvements surrounding independent railroads in the tile selection modal. Added some logic to display independent railroads, when appropriate. Also hides the delete button for any station which replaced an independent railroad on acquisition. While the delete button didn't do anything in this situation, removing it reduces confusion.
+
+## June 1, 2019
+### Improve connection between the private company table and railroads table.
+The first fix was a bug which allowed users to remove a station placed by acquiring an independent railroad. To do so, whenever the station list is changed, I ensure a station exists for each independent railroad it owns.
+
+The other removes all private companies owned by a railroad when that railroad is removed. This means no more phantom owned companies, greatly reducing strange situations.
+
+## May 27, 2019
+### Display stations in the tile selection modal (as its own tab) when a city tile is selected.
+Turns the tile selection modal into a tabbed interface, although the stations tab is only shown for city tiles. A city tile will display each station's railroad name and token. You can add stations with the dropdown at the bottom of the list. Stations can be removed with the delete button. If a station doesn't have a delete button, it's either the railroad's home city, or a station that replaced an independent railroad upon acquisition.
+
+For Chicago, things are slightly different owing to its separate branches. Each branch is listed with its neighboring coordinate, and each one has its own addition dropdown.
+
+Centralia is also a special case. It is the only city tile which cannot be upgraded, but isn't a home city. As such, it can now open the tile selection modal, but only the stations tab is displayed.
+
+I elected to ignore tile capacity when adding stations. This is true for all methods of adding stations, and allows for easily changing tiles, regardless of station count. Maybe at some point I'll respect tile capacity when adding stations, but it's not super high priority.
+
 ## May 22, 2019
 ### In the tile selection modal, display selected tile
 If you select a space with a tile, it makes sense for the tile selection modal to select that tile for you. This is especially useful if you placed the right tile in the wrong orientation. I also had the modal scroll when opened such that the pre-selected tiles start on screen.
