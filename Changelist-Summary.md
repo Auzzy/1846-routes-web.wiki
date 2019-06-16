@@ -1,3 +1,6 @@
+## June 16, 2019
+Condense the entire app onto one page. Map on the left 2/3(ish) of the screen, the railroads table and private companies table (in tabs) on the right.
+
 ## June 1, 2019
 Display independent railroads in the tile modal. Hide the delete button in the tile modal for stations which replace independent railroads.
 
