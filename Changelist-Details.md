@@ -1,3 +1,11 @@
+## June 16, 2019
+### Condense the entire app onto one page.
+I've intended to make this change for months, and started playing around with it a while ago. I wasn't happy with the result until recently, until I hit on the idea of putting the private companies and railroads into tabs.
+
+During play, this is much easier to manage. No need to constantly flip back and forth between tabs, either to input info or to just view it all at once. And you can see the railroad info and map at the same time. It's also handy to only need to open a single modal to import the whole game state.
+
+This change also prepares for the next couple changes I've been looking at. First up is removing the calculate modal in favor of displaying it next to the map, so you can see the route after calculating it. That change will in turn enable the crown jewel, and one of the most important updates: displaying the calculated routes on the map.
+
 ## June 1, 2019
 ### Display independent railroads in the tile modal. Hide the delete button for stations replacing independent railroads.
 A couple UX improvements surrounding independent railroads in the tile selection modal. Added some logic to display independent railroads, when appropriate. Also hides the delete button for any station which replaced an independent railroad on acquisition. While the delete button didn't do anything in this situation, removing it reduces confusion.
