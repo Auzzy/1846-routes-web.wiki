@@ -1,3 +1,25 @@
+## June 21, 2019
+### Route rule fixes
+Reading through the rulebook, I noticed a rule I'd missed. Not only must each path contain a railroad's station, it must _count_ that station. As I've been playing wrong in the real world, I also missed that rule for this app.
+
+The fix wasn't too tricky. It was just a matter of finding the highest value station city on the route and always forcing its selection.
+
+Correcting this revealed a new potential bug. Previously, since the highest value cities were always chosen, it would be impossible to get an E2W bonus that didn't count both terminal cities. But solving the above problem meant this was no longer true.
+
+Luckily, its fix was very similar to the other fix. In fact, they use the same codepaths, just with different inputs.
+
+## June 20, 2019
+### Draw calculated routes on the map.
+This has been a long time coming. Ever since realizing that if you rely on the app, then you're probably not sure of which routes you've been running, and so it makes it harder to know which tiles to upgrade later in the game. Additionally, you can see some of the odd routes that emerge in such a complex network, which are harder to visualize if you're just drawing it in your head.
+
+I'm super happy with this update. It's definitely my favorite update thus far, as I think it's one of the most useful.
+
+## June 19, 2019
+### Turn the calculate modal into a tab.
+Once I added the map, I quickly can to dislike how the calculate modal obscured it. So once I set on the railroad and private company tables becoming tabs, it was very natural to morph the calculate modal into a tab.
+
+...well, a pseudo tab. I didn't want the routes to remain visible after the game state changed. And as the tab would show nothing until a calculation was taking place, it felt awkward for it to be a proper tab you could visit. Additionally, making it a button which showed a tab panel allowed for the user to select the railroad they wanted to calculate with one less click.
+
 ## June 16, 2019
 ### Condense the entire app onto one page.
 I've intended to make this change for months, and started playing around with it a while ago. I wasn't happy with the result until recently, until I hit on the idea of putting the private companies and railroads into tabs.
