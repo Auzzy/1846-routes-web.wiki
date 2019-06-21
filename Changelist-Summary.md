@@ -1,3 +1,12 @@
+## June 21, 2019
+Ensure every route counts at least 1 city containing its station. Ensure a route which receives the E2W bonus includes both terminal cities.
+
+## June 20, 2019
+Draw calculated routes on the map.
+
+## June 19, 2019
+Turn the calculate modal into a tab.
+
 ## June 16, 2019
 Condense the entire app onto one page. Map on the left 2/3(ish) of the screen, the railroads table and private companies table (in tabs) on the right.
 
