@@ -1,3 +1,6 @@
+## June 29, 2019
+Mark railroads as removed from the game, such as is done when playing with less than 5 players.
+
 ## June 21, 2019
 Ensure every route counts at least 1 city containing its station. Ensure a route which receives the E2W bonus includes both terminal cities.
 
