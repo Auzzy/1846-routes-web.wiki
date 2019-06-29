@@ -1,4 +1,7 @@
 ## June 29, 2019
+Display game phase. Calculate and display total of all routes run.
+
+## June 29, 2019
 Mark railroads as removed from the game, such as is done when playing with less than 5 players.
 
 ## June 21, 2019
