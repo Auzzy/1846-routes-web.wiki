@@ -1,4 +1,8 @@
 ## June 29, 2019
+### Display game phase. Calculate and display total of all routes run.
+Displaying the game phase was requested a while ago, and with calculate no longer a modal, it felt like I finally had a natural place to show it. The total of routes is a convenience piece that should have been done a while ago, but it kept being deemed less important than other tasks. But it was easy to bundle it with displaying the phase.
+
+## June 29, 2019
 ### Mark railroads as removed from the game.
 At the same time as I encountered the route rule error, I noticed I'd actually been playing wrong. I'd been treating removed railroads the same as those which hadn't be opened yet; their home cities passable. As such, this app treated them the same (incorrect) way.
 
