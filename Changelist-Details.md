@@ -1,3 +1,11 @@
+## June 29, 2019
+### Mark railroads as removed from the game.
+At the same time as I encountered the route rule error, I noticed I'd actually been playing wrong. I'd been treating removed railroads the same as those which hadn't be opened yet; their home cities passable. As such, this app treated them the same (incorrect) way.
+
+Correcting the algorithm was pretty simple. It just meant railroads marked as removed should be treated as railroads with no trains and a station at their home city. This means they can't run routes, but having a station on their home city blocks that path. A couple other checks prevent them from owning private companies or placing other stations.
+
+Fixing it in the app was focused on how to make it most user-friendly, especially the import modal. I settled on a special value to mark them removed in the railroad import/export tab in order to prevent the user from having to paste an extra time. It also keeps the modal from getting too cluttered with an extra tab.
+
 ## June 21, 2019
 ### Route rule fixes
 Reading through the rulebook, I noticed a rule I'd missed. Not only must each path contain a railroad's station, it must _count_ that station. As I've been playing wrong in the real world, I also missed that rule for this app.
